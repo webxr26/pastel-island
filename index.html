@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>파스텔 아일랜드 · 꿈꾸는 하늘섬</title>
+<meta name="description" content="아이와 함께 만드는 꿈꾸는 하늘섬 생활 게임">
+<meta name="theme-color" content="#f6d3ea">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="파스텔 아일랜드">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="preload" as="image" href="assets/plaza.webp">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/ipad.css">
+</head>
+<body>
+<div class="loader" id="loader" aria-live="polite"><img src="icons/icon-192.png" alt=""><strong>파스텔 아일랜드</strong><small>꿈꾸는 하늘섬으로 가는 중…</small><div class="loader-track"><i id="loaderBar"></i></div></div>
+</head><main class="shell"><header class="head"><div><strong>파스텔 아일랜드</strong> <small>꿈꾸는 하늘섬 · v0.7</small></div><span class="pill" id="status"></span></header><div class="stage" id="stage" aria-label="꿈꾸는 하늘섬 마을"><div class="gamehud"><div class="brand">파스텔 아일랜드<small>꿈꾸는 하늘섬</small></div><div class="hudgroup"><div class="hud level" id="level"></div><div class="hud heart" id="heart"></div><div class="hud coin" id="coin"></div><div class="hud gem" id="gem" hidden></div></div></div><div class="world-decor" id="worldDecor"></div><div class="sprites" id="sprites"></div><div class="locations" id="locations"></div><div class="side-menu" id="sideMenu"></div><div class="joystick" id="joystick" hidden aria-label="이동 조이스틱" role="application"><span class="joy-ring"></span><span class="joy-knob" id="joyKnob"></span></div><div class="scenehint" id="scenehint">✦ 바닥을 터치하면 대표 친구가 이동해요!</div></div><div class="statusline"><span id="today"></span><span id="saveStatus">자동 저장</span><button id="installChip" class="small-residents install-chip" hidden>📲 홈 화면에 추가</button><button id="nextResidents" class="small-residents">다른 친구 보기 ↻</button></div><nav class="nav" id="nav" aria-label="게임 메뉴"></nav></main><div class="dialog" id="dialog" hidden><section class="window" role="dialog" aria-modal="true" aria-labelledby="title"><header class="winhead"><h2 id="title"></h2><button id="close" aria-label="닫기">✕ 닫기</button></header><div class="content" id="content"></div></section></div><div id="toast" class="toast" role="status" hidden></div><input type="file" id="restore" accept="application/json,.json" hidden>
+<div class="update-banner" id="updateBanner" hidden role="status"><span>✨ 새 버전이 준비됐어요</span><button id="updateNow" class="primary">지금 업데이트</button><button id="updateLater" aria-label="나중에">나중에</button></div>
+<script src="js/game.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

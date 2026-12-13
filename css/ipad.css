@@ -1,0 +1,135 @@
+/* ==========================================================
+   파스텔 아일랜드 V0.7 — iPad · 터치 · 홈 화면 앱 최적화
+   기존 game.css 디자인 위에 덧씌우는 규칙만 담았어요.
+   ========================================================== */
+:root{
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-r:env(safe-area-inset-right,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px);
+  --touch:46px;
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#efe4fb}
+html.modal-open,html.modal-open body{overflow:hidden}
+body{
+  min-height:100vh;min-height:100dvh;
+  padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+  overscroll-behavior-y:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ---------- 터치 공통 ---------- */
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.stage,.stage *,.nav,.side-menu,.edit-canvas,.edit-canvas *,.catalog,.look-grid,.species-grid,.wardrobe-friends,.loader{
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-touch-callout:none;-webkit-user-drag:none}
+.nav button,.side-menu button,.statusline button,.content button,.winhead button,.locations button,.travel{min-height:var(--touch)}
+.item-card,.look-card,.species-card,.wardrobe-friend{touch-action:manipulation}
+.item-card{touch-action:none;cursor:grab}
+/* 손가락 기기에서는 마우스 hover 들썩임을 없애요 */
+@media (hover:none){
+  button:hover{transform:none;filter:none}
+  .locations button:hover{transform:translate(-50%,-50%)}
+  .travel:hover{transform:translate(-50%,-50%)}
+  .world-char:hover{transform:translate(-50%,-100%)}
+}
+.nav button:active,.side-menu button:active,.content button:active:not(.edit-object):not(.item-card),.statusline button:active{transform:translateY(1px) scale(.97);filter:brightness(.97)}
+.locations button:active{transform:translate(-50%,-48%) scale(.97)}
+
+/* ---------- 캐릭터 방향·조이스틱 이동 ---------- */
+.world-char.face-left img{scale:-1 1}
+.world-char.joy{transition:left .12s linear,top .12s linear}
+.stage{touch-action:manipulation;cursor:pointer}
+
+.joystick{position:absolute;left:2.2%;bottom:4%;z-index:6;width:clamp(104px,12vw,150px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#fff9 0 38%,#ffffff55 39% 100%);border:3px solid #fffd;box-shadow:0 4px 14px #6d4d8d40, inset 0 0 18px #fff;
+  touch-action:none;cursor:grab;opacity:.86}
+.joystick.on{opacity:1}
+.joy-ring{position:absolute;inset:16%;border-radius:50%;border:2px dashed #c9a8e2aa;pointer-events:none}
+.joy-knob{position:absolute;left:50%;top:50%;width:42%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle at 35% 30%,#fff,#ffd0e7 55%,#e6a8d0);border:3px solid #fff;box-shadow:0 4px 8px #7a4d8a55;pointer-events:none}
+.stage.has-joystick .scenehint{left:auto;right:2%;max-width:46%}
+
+/* ---------- 사이드 메뉴: 크고 누르기 쉬운 한 줄 버튼 ---------- */
+@media (min-width:761px){
+  .side-menu{top:17%;gap:6px}
+  .side-menu button{display:flex;align-items:center;gap:6px;min-height:var(--touch);min-width:0;padding:5px 12px 5px 8px;font-size:clamp(12px,1.2vw,16px);text-align:left}
+  .side-menu b{display:inline-block;width:1.5em;text-align:center;font-size:clamp(18px,1.9vw,24px);line-height:1}
+}
+
+/* ---------- 하단 메뉴: 한 줄 가로 스크롤 ---------- */
+.nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:0 0 auto;scroll-snap-align:start;font-size:15px;padding:10px 16px}
+.nav button:last-child{flex:0 0 auto}
+.statusline{flex-wrap:wrap;row-gap:6px}
+.statusline #today{flex:1 1 280px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.install-chip{background:linear-gradient(#fff,#e9dcff)}
+
+/* ---------- 아이패드 가로 화면: 한 화면에 게임이 꽉 차게 ---------- */
+@media (orientation:landscape) and (min-width:900px){
+  .shell{--chrome:168px;max-width:none;display:flex;flex-direction:column;
+    height:calc(100dvh - var(--safe-t) - var(--safe-b));padding:6px 14px 6px}
+  .head{padding:0 6px 4px;flex:0 0 auto}
+  .head strong{font-size:17px}
+  .stage{flex:0 0 auto;width:min(100%,calc((100dvh - var(--safe-t) - var(--safe-b) - var(--chrome)) * 16 / 9));margin:0 auto}
+  .statusline{flex:0 0 auto;width:min(100%,calc((100dvh - var(--safe-t) - var(--safe-b) - var(--chrome)) * 16 / 9));margin:0 auto;padding:6px 4px 0;flex-wrap:nowrap}
+  .nav{flex:0 0 auto;width:min(100%,calc((100dvh - var(--safe-t) - var(--safe-b) - var(--chrome)) * 16 / 9));margin:6px auto 0;padding:6px}
+}
+/* 낮은 가로 화면(Safari 주소창 포함 등)에서는 머리말을 숨겨 게임을 더 크게 */
+@media (orientation:landscape) and (min-width:900px) and (max-height:760px){
+  .shell{--chrome:128px}
+  .head{display:none}
+}
+
+/* ---------- 아이패드 세로 화면 ---------- */
+@media (orientation:portrait) and (min-width:700px){
+  .shell{padding:10px 14px}
+  /* 세로 화면에서는 같은 메뉴가 아래 큰 버튼에 모두 있어, 게임 화면을 가리지 않도록 옆 메뉴를 숨겨요 */
+  .side-menu{display:none}
+  .world-char{width:24%;height:46%}
+  .world-char.animal{width:13%;height:25%}
+  .nav{flex-wrap:wrap;justify-content:center;overflow:visible;gap:10px;padding:12px}
+  .nav button{flex:1 0 130px;min-height:58px;font-size:17px}
+}
+
+/* ---------- 팝업 창 ---------- */
+.dialog{padding:calc(10px + var(--safe-t)) calc(10px + var(--safe-r)) calc(10px + var(--safe-b)) calc(10px + var(--safe-l))}
+.window{max-height:calc(100dvh - 20px - var(--safe-t) - var(--safe-b));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.winhead button{padding:10px 16px}
+.toast{bottom:calc(20px + var(--safe-b))}
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.toggle-row{display:flex;align-items:center;gap:10px;font-size:15px;min-height:var(--touch)}
+.toggle-row input{width:26px;height:26px;accent-color:#d77fb3}
+
+/* 가로 아이패드에서 꾸미기 창: 캔버스와 소품 목록이 한 화면에 보이도록 */
+@media (orientation:landscape) and (min-width:900px){
+  .window.edit-window{width:min(1280px,100%);max-width:1280px}
+  .edit-window .content{padding:12px}
+  .editor-layout{grid-template-columns:minmax(0,1fr) clamp(230px,24vw,290px)}
+  .edit-canvas{width:min(100%,calc((100dvh - var(--safe-t) - var(--safe-b) - 245px) * 16 / 9));margin:0 auto}
+  .edit-panel{max-height:calc(100dvh - var(--safe-t) - var(--safe-b) - 110px);overflow:auto;overscroll-behavior:contain}
+  .catalog .item-card img{height:clamp(58px,8.5vh,90px)}
+}
+.edit-tools button{min-height:var(--touch);padding:8px 13px;font-size:14px}
+.edit-object.dragging{z-index:999!important;filter:drop-shadow(0 10px 8px #6b4b7a55)}
+.edit-object.dragging img{scale:1.06}
+.edit-canvas.drop-ready{outline:3px dashed #c6a4ec;outline-offset:-6px}
+.edit-canvas.drop-hover{outline-color:#e87fb7;box-shadow:inset 0 0 0 9999px #ffffff22}
+.drag-ghost{position:fixed;z-index:50;transform:translate(-50%,-100%);pointer-events:none;opacity:.9;filter:drop-shadow(0 10px 10px #6b4b7a66)}
+.drag-ghost.outside{opacity:.5}
+
+/* ---------- 시작 화면 ---------- */
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;
+  background:linear-gradient(160deg,#dcd3ff,#fff0f7 50%,#dcefff);transition:opacity .5s ease}
+.loader img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px #7c5aa040;animation:breathe 2.6s ease-in-out infinite}
+.loader strong{font-size:26px;color:#8152ac;letter-spacing:-.5px;margin-top:8px}
+.loader small{color:#9d7bb0}
+.loader-track{width:220px;height:10px;border-radius:99px;background:#fff;overflow:hidden;margin-top:6px;box-shadow:inset 0 1px 3px #b79acb66}
+.loader-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6b5d6,#bda9f6);border-radius:99px;transition:width .2s}
+.loader.gone{opacity:0;pointer-events:none}
+
+/* ---------- 업데이트 알림 ---------- */
+.update-banner{position:fixed;z-index:20;left:50%;top:calc(10px + var(--safe-t));transform:translateX(-50%);display:flex;align-items:center;gap:8px;
+  background:#fffaf6f2;border:2px solid #fff;border-radius:99px;padding:6px 6px 6px 16px;box-shadow:0 6px 24px #5a3c7a40;font-weight:800;color:#7a4c98;white-space:nowrap}
+.update-banner button{min-height:40px;padding:6px 14px}
